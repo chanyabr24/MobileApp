@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -15,6 +16,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(colorScheme: .fromSeed(seedColor: const Color.fromARGB(255, 247, 139, 32)),
       ),
       home: const MyHomePage(title: 'Chanya Shop'),
+      debugShowCheckedModeBanner: false,
     );
   }
 }
@@ -37,7 +39,67 @@ class _MyHomePageState extends State<MyHomePage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(widget.title),
       ),
-      body: Text("Hello World"));
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: priceTextField(),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: amountTextField(),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: moneyTextField(),
+          ),
+        ],
+      ),
+    );
 
+  }
+
+  Widget priceTextField(){
+    return TextField(
+      decoration: InputDecoration(
+        border: OutlineInputBorder(),
+        labelText: "price per item",
+      ),
+      keyboardType: TextInputType.number,
+      inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly,
+      ],
+    );
+  }
+
+  Widget amountTextField(){
+    return TextField(
+      decoration: InputDecoration(
+        border: OutlineInputBorder(),
+        labelText: "amount of items",
+      ),
+    keyboardType: TextInputType.number,
+      inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly,
+      ],
+    );
+  }
+
+  Widget moneyTextField(){
+    return TextField(
+      decoration: InputDecoration(
+        border: OutlineInputBorder(),
+        labelText: "get money",
+      ),
+    keyboardType: TextInputType.number,
+      inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly,
+      ],
+    );
+  }
+
+  Widget calculateButton() {
+    return ElevatedButton(onPressed: () {}, child: Text("Calculate Total"));
+  }
+
+  Widget showTotalText() {
+    return Text("total : Baht");
   }
 }
