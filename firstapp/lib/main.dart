@@ -13,7 +13,10 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Chanya World',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: const Color.fromARGB(255, 247, 139, 32)),
+      theme: ThemeData(
+        colorScheme: .fromSeed(
+          seedColor: const Color.fromARGB(255, 247, 139, 32),
+        ),
       ),
       home: const MyHomePage(title: 'Chanya Shop'),
       debugShowCheckedModeBanner: false,
@@ -31,9 +34,14 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  var price = TextEditingController();
+  var amount = TextEditingController();
+  var change = TextEditingController();
+  double _total = 0;
+  double _change = 0;
+
   @override
   Widget build(BuildContext context) {
-   
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
@@ -41,65 +49,66 @@ class _MyHomePageState extends State<MyHomePage> {
       ),
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: priceTextField(),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: amountTextField(),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: moneyTextField(),
-          ),
+          priceTextField("price per item", price),
+          priceTextField("amount of item", amount),
+          calculateButton(),
+          showTotalText(),
+          priceTextField("get money", change),
+          calculateChangeButton(),
+          showChangeText(),
         ],
       ),
     );
-
   }
 
-  Widget priceTextField(){
-    return TextField(
-      decoration: InputDecoration(
-        border: OutlineInputBorder(),
-        labelText: "price per item",
+  Widget priceTextField(String text, TextEditingController control) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: TextField(
+        controller: control,
+        decoration: InputDecoration(
+          border: OutlineInputBorder(),
+          labelText: text,
+        ),
+        keyboardType: TextInputType.number,
+        inputFormatters: <TextInputFormatter>[
+          FilteringTextInputFormatter.digitsOnly,
+        ],
       ),
-      keyboardType: TextInputType.number,
-      inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly,
-      ],
-    );
-  }
-
-  Widget amountTextField(){
-    return TextField(
-      decoration: InputDecoration(
-        border: OutlineInputBorder(),
-        labelText: "amount of items",
-      ),
-    keyboardType: TextInputType.number,
-      inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly,
-      ],
-    );
-  }
-
-  Widget moneyTextField(){
-    return TextField(
-      decoration: InputDecoration(
-        border: OutlineInputBorder(),
-        labelText: "get money",
-      ),
-    keyboardType: TextInputType.number,
-      inputFormatters: <TextInputFormatter>[FilteringTextInputFormatter.digitsOnly,
-      ],
     );
   }
 
   Widget calculateButton() {
-    return ElevatedButton(onPressed: () {}, child: Text("Calculate Total"));
+    return ElevatedButton(onPressed: () {
+      if (price.text.isNotEmpty && amount.text.isNotEmpty){
+        setState(() {
+          _total = double.parse(price.text) * double.parse(amount.text);
+        });
+      }
+    }, child: Text("Calculate Total"));
+  }
+
+  Widget calculateChangeButton() {
+    return ElevatedButton(onPressed: () {
+      if (price.text.isNotEmpty && amount.text.isNotEmpty){
+        _change = double.parse(change.text) - _total ;
+        if(_change < 0){
+          ScaffoldMessenger.of(
+            context,
+            ).showSnackBar(SnackBar(content: Text("money is not enough")));
+        }else
+        setState(() {
+        //  _change;
+        });
+      }
+    }, child: Text("Calculate Change"));
   }
 
   Widget showTotalText() {
-    return Text("total : Baht");
+    return Text('Total: $_total Bath');
+  }
+
+  Widget showChangeText() {
+    return Text('Change: $_change Bath');
   }
 }
