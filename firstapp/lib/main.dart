@@ -14,6 +14,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Chanya World',
       theme: ThemeData(
+        fontFamily: 'maa',
         colorScheme: .fromSeed(
           seedColor: const Color.fromARGB(255, 247, 139, 32),
         ),
@@ -49,6 +50,17 @@ class _MyHomePageState extends State<MyHomePage> {
       ),
       body: Column(
         children: [
+          Text(
+            'Chanya Shop',
+            style: TextStyle(
+              fontFamily: 'maa',
+              fontSize: 40,
+              fontWeight: FontWeight.bold,
+              backgroundColor: const Color.fromARGB(255, 255, 234, 149),
+              fontStyle: FontStyle.italic,
+              color: Colors.blue,
+            ),
+          ),
           priceTextField("price per item", price),
           priceTextField("amount of item", amount),
           calculateButton(),
@@ -79,29 +91,34 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 
   Widget calculateButton() {
-    return ElevatedButton(onPressed: () {
-      if (price.text.isNotEmpty && amount.text.isNotEmpty){
-        setState(() {
-          _total = double.parse(price.text) * double.parse(amount.text);
-        });
-      }
-    }, child: Text("Calculate Total"));
+    return ElevatedButton(
+      onPressed: () {
+        if (price.text.isNotEmpty && amount.text.isNotEmpty) {
+          setState(() {
+            _total = double.parse(price.text) * double.parse(amount.text);
+          });
+        }
+      },
+      child: Text("Calculate Total"),
+    );
   }
 
   Widget calculateChangeButton() {
-    return ElevatedButton(onPressed: () {
-      if (price.text.isNotEmpty && amount.text.isNotEmpty){
-        _change = double.parse(change.text) - _total ;
-        if(_change < 0){
-          ScaffoldMessenger.of(
-            context,
-            ).showSnackBar(SnackBar(content: Text("money is not enough")));
-        }else
-        setState(() {
-        //  _change;
-        });
-      }
-    }, child: Text("Calculate Change"));
+    return ElevatedButton(
+      onPressed: () {
+        if (price.text.isNotEmpty && amount.text.isNotEmpty) {
+          _change = double.parse(change.text) - _total;
+          if (_change < 0) {
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text("money is not enough")));
+          } else
+            setState(() {
+              //  _change;
+            });
+        }
+      },
+      child: Text("Calculate Change"),
+    );
   }
 
   Widget showTotalText() {
