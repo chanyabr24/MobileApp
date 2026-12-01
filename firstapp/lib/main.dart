@@ -61,8 +61,11 @@ class _MyHomePageState extends State<MyHomePage> {
               color: Colors.blue,
             ),
           ),
+          Image.asset("assets/cat.jpg"),
           priceTextField("price per item", price),
+          SizedBox(height: 20),
           priceTextField("amount of item", amount),
+          SizedBox(height: 20),
           calculateButton(),
           showTotalText(),
           priceTextField("get money", change),
@@ -78,6 +81,7 @@ class _MyHomePageState extends State<MyHomePage> {
       padding: const EdgeInsets.all(8.0),
       child: TextField(
         controller: control,
+        // style: TextStyle(fontFamily: 'maa'),
         decoration: InputDecoration(
           border: OutlineInputBorder(),
           labelText: text,
