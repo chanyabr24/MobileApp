@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:firstapp/details.dart';
 
 void main() {
   runApp(const MyApp());
@@ -43,12 +44,31 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
+    List mydata = ['apple', 'banana', 'papaya'];
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(widget.title),
       ),
-      body: Column(
+      body: ListView.builder(
+        itemBuilder: (BuildContext context, int index) {
+          return Card(
+          child: ListTile(
+            leading: FlutterLogo(),
+            title: Text(mydata[index]),
+            onTap: () {
+              Navigator.push(context,MaterialPageRoute(builder: (context) => const DetailsPage()));
+            },
+          ),
+          );
+        },
+        itemCount: mydata.length,
+      ),
+    );
+  }
+}
+/*
+      Column(
         children: [
           Text(
             'Chanya Shop',
@@ -133,3 +153,5 @@ class _MyHomePageState extends State<MyHomePage> {
     return Text('Change: $_change Bath');
   }
 }
+
+*/
