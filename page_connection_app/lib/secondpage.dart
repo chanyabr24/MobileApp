@@ -4,7 +4,8 @@ import 'package:page_connection_app/thirdpage.dart';
 import 'package:page_connection_app/main.dart';
 
 class SecondPage extends StatefulWidget {
-  const SecondPage({super.key});
+  final int studentid;
+  const SecondPage({super.key, required this.studentid});
 
   @override
   State<SecondPage> createState() => _SecondPageState();
@@ -22,6 +23,8 @@ class _SecondPageState extends State<SecondPage> {
         child: Column(
           children: [
             Text("Second Page"),
+            SizedBox(height: 24,),
+            Text('Student: ${widget.studentid}'),
             btntoMainPage(context),
             btntoThirdPage(context),
             btnBack(context),
@@ -44,7 +47,7 @@ class _SecondPageState extends State<SecondPage> {
   Widget btntoThirdPage(BuildContext context) => TextButton(
     onPressed: () => Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => ThirdPage()),
+      MaterialPageRoute(builder: (context) => ThirdPage(num: 0, text:'from second page', boolean: true,)),
     ),
     child: Text("Go to Third page"),
   );

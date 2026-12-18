@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'secondpage.dart';
 import 'thirdpage.dart';
+import 'forthpage.dart';
 
 void main() {
   runApp(const MyApp());
@@ -44,6 +45,7 @@ class _MyHomePageState extends State<MyHomePage> {
             Text("Main Page"),
             btntoSecondPage(context),
             btntoThirdPage(context),
+            btntoForthPage(context),
             btnBack(context),
           ],
         ),
@@ -54,26 +56,35 @@ class _MyHomePageState extends State<MyHomePage> {
   Widget btntoSecondPage(BuildContext context) => TextButton(
     onPressed: () => Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => SecondPage()),
-    ),
+      MaterialPageRoute(builder: (context) => SecondPage(studentid: 11111,)),
+      ).then((_) =>print("Back from Page 2 to Main Page")),
     child: Text("Go to Second Page"),
   );
 
   Widget btntoThirdPage(BuildContext context) {
-    return TextButton(
-      onPressed: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) {
-              return ThirdPage();
-            },
-          ),
-        );
-      },
-      child: Text("Go to Third Page"),
-    );
-  }
+  return TextButton(onPressed: () {
+    Navigator.push(context,
+    MaterialPageRoute(builder: (context) => ThirdPage(num: 0, text: 'from main page', boolean: true,)),
+    ).then((_) => print("Back from Page 3 to Main Page"));
+  }, 
+    child: const Text("Go to Third Page"),
+  );
+}
+Widget btntoForthPage(BuildContext context) {
+  return TextButton(
+    onPressed: () {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => ForthPage(telephonenumber: 444444),
+        ),
+      ).then((_) {
+        print("Back from Page 4 to Main Page");
+      });
+    },
+    child: const Text("Go to Forth Page"),
+  );
+}
 
   Widget btnBack(BuildContext context) => TextButton(
         onPressed: () => Navigator.pop(context),
